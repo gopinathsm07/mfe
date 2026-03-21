@@ -1,37 +1,46 @@
-import { useRef, useEffect } from 'react';
-import { mount } from 'RulesEngine/RulesEngineApp';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useEffect, useRef } from "react";
+import { useNavigate, useLocation } from "react-router-dom";
 
-export default function MarketingApp() {
+
+import { mount } from "RulesEngine/RulesEngineApp";
+
+export default function MarketingAppLoader() {
   const ref = useRef<HTMLDivElement>(null);
+
   const navigate = useNavigate();
   const location = useLocation();
 
   const onParentNavigateRef = useRef<any>(null);
+  const locationRef = useRef(location);
 
-  // ✅ Mount ONLY once
+  // ✅ Keep latest location (fix stale closure)
   useEffect(() => {
-    if (!ref.current) return;
+    locationRef.current = location;
+  }, [location]);
 
-    const { onParentNavigate } = mount(ref.current, {
+  // ✅ Mount ONLY ONCE
+  useEffect(() => {
+    const { onParentNavigate } = mount(ref.current!, {
       initialPath: location.pathname,
-      onNavigate: ({ pathname: nextPathname }: any) => {
-        if (location.pathname !== nextPathname) {
+
+      // ✅ Child → Parent sync
+      onNavigate: ({ pathname: nextPathname }: { pathname: string }) => {
+        const currentPath = locationRef.current.pathname;
+
+        if (currentPath !== nextPathname) {
           navigate(nextPathname);
         }
       },
     });
 
     onParentNavigateRef.current = onParentNavigate;
-  }, []); // 🚨 MUST be empty
+  }, []);
 
-  // ✅ Sync navigation separately
+  // ✅ Parent → Child sync
   useEffect(() => {
-    if (onParentNavigateRef.current) {
-      onParentNavigateRef.current({
-        pathname: location.pathname,
-      });
-    }
+    onParentNavigateRef.current?.({
+      pathname: location.pathname,
+    });
   }, [location]);
 
   return <div ref={ref} />;

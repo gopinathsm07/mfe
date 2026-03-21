@@ -1,6 +1,9 @@
-import ReactDOM from 'react-dom/client';
-import { createMemoryHistory, createBrowserHistory } from 'history';
-import App from './App';
+import React from "react";
+import ReactDOM from "react-dom/client";
+import { createMemoryHistory, createBrowserHistory } from "history";
+import App from "./App";
+
+let root: ReactDOM.Root | null = null;
 
 type MountOptions = {
   onNavigate?: (location: any) => void;
@@ -14,18 +17,24 @@ const mount = (el: HTMLElement, options: MountOptions = {}) => {
   const history =
     defaultHistory ||
     createMemoryHistory({
-      initialEntries: [initialPath || '/'],
+      initialEntries: [initialPath || "/"],
     });
 
-  // 🔹 Listen to navigation changes from child → parent
+  // ✅ Child → Parent
   if (onNavigate) {
-    history.listen(onNavigate);
+    history.listen(({ location }: { location: any }) => {
+      onNavigate(location);
+    });
   }
 
-  const root = ReactDOM.createRoot(el);
+  // ✅ Prevent multiple roots  (important for HMR in development)
+  if (!root) {
+    root = ReactDOM.createRoot(el);
+  }
+
   root.render(<App history={history} />);
 
-  // 🔹 Allow parent to control navigation
+  // ✅ Parent → Child
   return {
     onParentNavigate({ pathname: nextPathname }: { pathname: string }) {
       const { pathname } = history.location;
@@ -38,11 +47,10 @@ const mount = (el: HTMLElement, options: MountOptions = {}) => {
 };
 
 //
-// 🔹 Standalone mode (local development)
+// 🔹 Standalone mode
 //
-if (process.env.NODE_ENV === 'development') {
-
-  const devRoot = document.getElementById('_marketing-app');
+if (process.env.NODE_ENV === "development") {
+  const devRoot = document.getElementById("_marketing-app");
 
   if (devRoot) {
     mount(devRoot, {

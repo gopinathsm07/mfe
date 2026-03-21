@@ -1,12 +1,22 @@
-import { useSelector } from "react-redux";
-import type { RootState } from "../../../store";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@mui/material";
 
 function UsersList() {
-  const { user } = useSelector((state: RootState) => state?.user);
+
+  const navigate = useNavigate();
+
   return (
     <div>
-      <h4>Logged In User: {user?.userName}</h4>
+
       <header className="App-header">Welcome to User List</header>
+
+      <Button
+        variant="contained"
+        onClick={() => navigate("/users/add-user")}
+        sx={{ mt: 2 }}
+      >
+        Add User
+      </Button>
     </div>
   );
 }

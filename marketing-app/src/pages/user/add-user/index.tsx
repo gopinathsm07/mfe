@@ -11,10 +11,12 @@ import LabelControl from '../../../components/label';
 import { fetchUsers } from '../../../services/UserService'
 import TextBoxControl from '../../../components/textbox';
 import { useNotification } from '../../../context/NotificationContext';
+import { useNavigate } from 'react-router-dom';
 
 const AddUser: React.FC = () => {
   const { showSuccess, showError } = useNotification();
   const { translate } = useScopedTranslations(['add-user', 'common']);
+  const navigate = useNavigate();
 
   const methods = useForm<AddUserType>({
     resolver: yupResolver(AddUserSchema(translate)),
@@ -96,6 +98,12 @@ const AddUser: React.FC = () => {
               {translate('common:save')}
             </Button>
           </Box>
+            <Button sx={{ mt: 3, display: 'flex', justifyContent: 'flex-end' }}
+              variant="contained"
+              onClick={() => navigate("/users")}
+            >
+              Back to User List
+            </Button>
         </form>
       </FormProvider>
     </Box>

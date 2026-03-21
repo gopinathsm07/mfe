@@ -7,8 +7,8 @@ const AddUser = lazy(() => import('../pages/user/add-user'));
 
 const AppRoutes = () => {
   const routes = useRoutes([
-    { path: '/', element: <AddUser /> },
-    { path: '/users/list', element: <UsersList /> },
+    { path: '/', element: <UsersList /> },
+    { path: '/users', element: <UsersList /> },
     { path: '/users/add-user', element: <AddUser /> },
   ]);
 

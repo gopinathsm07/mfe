@@ -1,23 +1,14 @@
-import { lazy, Suspense } from 'react';
-import {
-  BrowserRouter,
-  Routes,
-  Route
-} from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import MarketingAppLoader from "./modules/RulesEngineApp";
 
-const MarketingLazy = lazy(() => import('./modules/RulesEngineApp'));
-
-export default function App() {
-
+function App() {
   return (
     <BrowserRouter>
-
-      <Suspense fallback='Loading...'>
-        <Routes>
-
-          <Route path="/*" element={<MarketingLazy />} />
-        </Routes>
-      </Suspense>
+      <Routes>
+        <Route path="/*" element={<MarketingAppLoader />} />
+      </Routes>
     </BrowserRouter>
   );
 }
+
+export default App;
