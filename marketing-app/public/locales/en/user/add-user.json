@@ -1,0 +1,15 @@
+{
+  "AddUserForm": {
+    "title": "Add User",
+    "label": {
+      "userLastName": "Last Name",
+      "userFirstName": "First Name",
+      "dob": "DOB"
+    },
+    "placeHolder": {
+      "userLastName": "Enter Last Name",
+      "userFirstName": "Enter First Name",
+      "dob": "Enter DOB"
+    }
+  }
+}

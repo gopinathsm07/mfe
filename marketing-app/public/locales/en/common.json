@@ -1,0 +1,11 @@
+{
+    "search": "Search",
+    "save": "Save",
+    "validation": {
+        "required": "Required field cannot be left blank",
+        "invalid":"invalid {{label}}",
+        "maxLength": "Maximum character limit should be less than {{count}}",
+        "minLength": "Text is too short - provide minimum {{count}} characters",
+        "characterSize": "Should have {{count}} digits"
+    }
+}
