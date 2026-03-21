@@ -1,17 +1,12 @@
 import { createRoot } from 'react-dom/client';
 import App from './App';
 
-let rootMap = new WeakMap<HTMLElement, any>();
+// Standalone development mode
+if (process.env.NODE_ENV === 'development') {
+  const devRoot = document.getElementById('_container-dev-root');
 
-const mount = (el: HTMLElement) => {
-  let root = rootMap.get(el);
-
-  if (!root) {
-    root = createRoot(el);
-    rootMap.set(el, root);
+  if (devRoot) {
+    const root = createRoot(devRoot);
+    root.render(<App />);
   }
-
-  root.render(<App />);
-};
-
-export { mount };
+}

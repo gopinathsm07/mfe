@@ -1,10 +1,10 @@
 {
   "latestErrorEvent": {
     "code": "TYPE-001",
-    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"npx tsc --project E:\\\\React\\\\MFE\\\\2\\\\marketing-app\\\\node_modules\\\\.federation\\\\tsconfig.48eb9ce39ef8d161f6310ca017476203.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"npx tsc --project E:\\\\React\\\\MFE\\\\2\\\\mfe\\\\marketing-app\\\\node_modules\\\\.federation\\\\tsconfig.0b236b6da16a22eda036607a5d128547.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
     "args": {
-      "cmd": "npx tsc --project E:\\React\\MFE\\2\\marketing-app\\node_modules\\.federation\\tsconfig.48eb9ce39ef8d161f6310ca017476203.json"
+      "cmd": "npx tsc --project E:\\React\\MFE\\2\\mfe\\marketing-app\\node_modules\\.federation\\tsconfig.0b236b6da16a22eda036607a5d128547.json"
     },
-    "timestamp": 1774100483354
+    "timestamp": 1774108758807
   }
 }

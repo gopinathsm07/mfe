@@ -11,4 +11,7 @@ export default createModuleFederationConfig({
     react: { singleton: true },
     'react-dom': { singleton: true },
   },
+  html:{
+    template: './src/index.html',
+  },
 });
