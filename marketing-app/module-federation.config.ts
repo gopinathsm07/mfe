@@ -1,10 +1,10 @@
 import { createModuleFederationConfig } from '@module-federation/rsbuild-plugin';
 
 export default createModuleFederationConfig({
-  name: 'rslib_provider',
+  name: 'rules_engine',
 
   exposes: {
-    './RulesEngine': './src/bootstrap',
+    './RulesEngineApp': './src/bootstrap',
   },
 
   shared: {

@@ -1,5 +1,5 @@
 import { useRef, useEffect } from 'react';
-import { mount } from 'provider/RulesEngine';
+import { mount } from 'RulesEngine/RulesEngineApp';
 import { useNavigate, useLocation } from 'react-router-dom';
 
 export default function MarketingApp() {

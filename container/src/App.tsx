@@ -4,9 +4,8 @@ import {
   Routes,
   Route
 } from 'react-router-dom';
-import MarketingApp from './components/Marketing';
 
-const MarketingLazy = lazy(() => import('./components/Marketing'));
+const MarketingLazy = lazy(() => import('./modules/RulesEngineApp'));
 
 export default function App() {
 
@@ -16,7 +15,7 @@ export default function App() {
       <Suspense fallback='Loading...'>
         <Routes>
 
-          <Route path="/*" element={<MarketingApp />} />
+          <Route path="/*" element={<MarketingLazy />} />
         </Routes>
       </Suspense>
     </BrowserRouter>

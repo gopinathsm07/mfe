@@ -28,7 +28,6 @@ const mount = (el: HTMLElement, options: MountOptions = {}) => {
   // 🔹 Allow parent to control navigation
   return {
     onParentNavigate({ pathname: nextPathname }: { pathname: string }) {
-      debugger;
       const { pathname } = history.location;
 
       if (pathname !== nextPathname) {
