@@ -1,0 +1,39 @@
+.root {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  background-color: var(--clr-background);
+}
+
+.container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  flex-direction: column;
+}
+
+.sideMenu_root {
+  width: 12rem;
+  transform: 0.5s;
+  flex-shrink: 0;
+  display: flex;
+  background-color:aliceblue;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-direction: "column";
+}
+
+/* style.module.css */
+.sideMenu_root {
+  display: flex;
+  flex-direction: column;
+}
+
+.bottomLink {
+  display: flex;
+  grid-gap: 3rem;
+  position: fixed;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+}

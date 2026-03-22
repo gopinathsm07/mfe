@@ -1,0 +1,15 @@
+{
+  "AddWorkflowForm": {
+    "title": "Add Workflow",
+    "label": {
+      "name": "Name",
+      "description": "Description",
+      "effectiveDate": "Effective Date"
+    },
+    "placeHolder": {
+      "name": "Enter Name",
+      "description": "Enter Description",
+      "effectiveDate": "Enter Effective Date"
+    }
+  }
+}

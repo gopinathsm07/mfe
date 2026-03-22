@@ -4,7 +4,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 
 import { mount } from "RulesEngine/RulesEngineApp";
 
-export default function MarketingAppLoader() {
+export default function RulesEngineAppLoader() {
   const ref = useRef<HTMLDivElement>(null);
 
   const navigate = useNavigate();

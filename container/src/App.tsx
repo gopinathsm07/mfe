@@ -1,15 +1,25 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import MarketingAppLoader from "./modules/RulesEngineApp";
-import LandingPage from "./Landing";
+import { Suspense } from "react";
+import { BrowserRouter } from "react-router-dom";
+import AppRoutes from "./routes";
+
+import AppThemeProvider from "./theme/AppThemeProvider";
+import { myTokens } from "./theme/tokens";
+import CssBaseline from "@mui/material/CssBaseline";
+
+import MasterLayout from "./pages/layout/MasterLayout";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/users/*" element={<MarketingAppLoader />} />
-        <Route path="/*" element={<LandingPage />} />
-      </Routes>
-    </BrowserRouter>
+    <Suspense fallback={<div>Loading application...</div>}>
+      <AppThemeProvider themeTokens={myTokens}>
+        <CssBaseline />
+        <BrowserRouter>
+          <MasterLayout>
+            <AppRoutes />
+          </MasterLayout>
+        </BrowserRouter>
+      </AppThemeProvider>
+    </Suspense>
   );
 }
 

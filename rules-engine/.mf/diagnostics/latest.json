@@ -1,0 +1,10 @@
+{
+  "latestErrorEvent": {
+    "code": "TYPE-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"npx tsc --project E:\\\\React\\\\MFE\\\\2\\\\mfe\\\\rules-engine\\\\node_modules\\\\.federation\\\\tsconfig.72e8df95e4ef061cb4c2884247b9ecf9.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "args": {
+      "cmd": "npx tsc --project E:\\React\\MFE\\2\\mfe\\rules-engine\\node_modules\\.federation\\tsconfig.72e8df95e4ef061cb4c2884247b9ecf9.json"
+    },
+    "timestamp": 1774177558382
+  }
+}
